@@ -1,0 +1,31 @@
+/* VOICE: museu de ciência à noite: preciso, acolhedor, sem exagero
+   IDEA: uma carta celeste de planetário, com linhas finas de coordenadas e um bólido cruzando o céu
+   COLOUR & TYPE: noite #060a1a, luz de estrela #eef1fa, fogo #ff8a1f; Bodoni Moda nos títulos, Figtree no texto */
+:root{color-scheme:dark;--bg:#060a1a;--card:rgba(15,23,54,.78);--line:rgba(160,182,255,.14);--ink:#eef1fa;--mute:#a9b2cd;--fire:#ff8a1f;--gold:#ffc861}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:radial-gradient(1100px 680px at 82% -8%,#18224f 0,transparent 62%),var(--bg);color:var(--ink);font:17px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Bodoni Moda',Georgia,serif;font-weight:600;line-height:1.08;text-wrap:balance;margin:0 0 .45em}
+h2{font-size:clamp(32px,4vw,46px)}h3{font-size:21px;line-height:1.2}
+p{margin:0 0 1em}a{color:inherit}img{display:block;max-width:100%;height:auto}
+.wrap{max-width:1200px;margin:0 auto}.band{padding:clamp(44px,5.5vw,80px) max(5vw,18px)}
+.lede{color:var(--mute);max-width:60ch}
+.btn{display:inline-flex;align-items:center;gap:.5em;min-height:48px;padding:0 24px;border-radius:999px;background:var(--fire);color:#1c0e00;font:700 16px/1 Figtree,sans-serif;text-decoration:none;border:0;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px rgba(238,241,250,.38)}
+.btn:hover{filter:brightness(1.1)}:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.more{color:var(--gold);font-weight:600;text-decoration:none}.more:hover{text-decoration:underline}
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 28px;margin-bottom:30px}.head h2{margin:0;max-width:24ch}.head .lede{margin:10px 0 0}
+.card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:border-color .2s}
+.card:hover{border-color:rgba(255,200,97,.45)}
+.media{display:block;aspect-ratio:16/10;overflow:hidden;background:#0b1230;position:relative}
+.media img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.card:hover .media img{transform:scale(1.04)}
+.body{padding:20px 22px 22px;display:flex;flex-direction:column;flex:1}
+.body h3 a{text-decoration:none}.body h3 a:hover{text-decoration:underline}
+.body p{color:var(--mute);font-size:16px}
+.body .more{margin-top:auto}
+.grid-lines::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:96px 96px}
+.skip{position:absolute;left:12px;top:-60px;z-index:50;padding:10px 16px;border-radius:10px;background:var(--gold);color:#1c0e00;font-weight:700;text-decoration:none}
+.skip:focus{top:12px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}

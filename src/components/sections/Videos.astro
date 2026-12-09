@@ -1,0 +1,40 @@
+---
+import { Image } from 'astro:assets';
+import poster from '../../assets/img/video.jpg';
+import { site, video } from '../../data/site';
+---
+<section class="band" id="videos" aria-labelledby="videos-title">
+  <div class="wrap vgrid">
+    <a class="poster" href={`https://youtu.be/${video.youtubeId}`} rel="noopener">
+      <Image src={poster} alt="Maria Elizabeth Zucolotto mostra meteoritos em um programa de TV" widths={[480, 820]} sizes="(max-width: 820px) 92vw, 660px" />
+      <span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l16 9-16 9z" fill="#1c0e00"/></svg></span>
+      <small>Assistir no YouTube</small>
+    </a>
+    <div>
+      <h2 id="videos-title">Vídeos</h2>
+      <p class="lede">Entrevistas, reportagens e conversas sobre meteoritos e astronomia, no YouTube e no podcast das Meteoríticas.</p>
+      <ul class="links">
+        <li><a href={video.playlist}><span>Lista de reprodução<small>Todos os vídeos em sequência</small></span></a></li>
+        <li><a href={site.social.youtube} rel="noopener"><span>Canal no YouTube<small>@Meteoriticas</small></span></a></li>
+        <li><a href={site.social.spotify} rel="noopener"><span>Podcast<small>No Spotify</small></span></a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+.vgrid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:center}
+.poster{position:relative;display:block;border-radius:18px;overflow:hidden;border:1px solid var(--line)}
+.poster :global(img){width:100%;aspect-ratio:16/9.5;object-fit:cover}
+.poster::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(6,10,26,.75))}
+.play{position:absolute;z-index:1;left:50%;top:50%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;background:var(--fire);display:grid;place-items:center;box-shadow:0 10px 34px rgba(0,0,0,.45);transition:transform .2s}
+.poster:hover .play{transform:scale(1.08)}
+.play svg{width:28px;margin-left:5px}
+.poster small{position:absolute;z-index:1;left:20px;bottom:16px;font-size:15px;font-weight:600}
+.links{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:10px}
+.links a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:8px 18px;border:1px solid var(--line);border-radius:14px;background:var(--card);text-decoration:none;font-weight:600}
+.links a:hover{border-color:rgba(255,200,97,.5)}
+.links small{display:block;color:var(--mute);font-weight:400;font-size:14px}
+.links a::after{content:"→";color:var(--gold)}
+@media (max-width:820px){.vgrid{grid-template-columns:1fr}}
+</style>

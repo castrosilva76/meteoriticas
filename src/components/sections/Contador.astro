@@ -1,0 +1,36 @@
+---
+import { meteoriteCount as c } from '../../data/site';
+const total = c.rochosos + c.metalicos + c.mistos;
+const pct = (n: number) => `${((n / total) * 100).toFixed(1)}%`;
+---
+<section class="band count grid-lines" id="contador" aria-labelledby="contador-title">
+  <div class="wrap">
+    <h2 id="contador-title">Meteoritos brasileiros</h2>
+    <div class="stats">
+      <div class="stat" style="--c:#8ea6d8"><b>{c.rochosos}</b><span>Rochosos</span></div>
+      <div class="stat" style="--c:#dfe4ee"><b>{c.metalicos}</b><span>Metálicos</span></div>
+      <div class="stat" style="--c:var(--fire)"><b>{c.mistos}</b><span>Mistos</span></div>
+      <div class="stat total"><b>{total}</b><span>Total</span></div>
+    </div>
+    <div class="mix" role="img" aria-label={`Proporção: ${c.rochosos} rochosos, ${c.metalicos} metálicos e ${c.mistos} misto${c.mistos === 1 ? '' : 's'}`}>
+      <i style={`--c:#8ea6d8;width:${pct(c.rochosos)}`}></i>
+      <i style={`--c:#dfe4ee;width:${pct(c.metalicos)}`}></i>
+      <i style={`--c:var(--fire);width:${pct(c.mistos)};min-width:6px`}></i>
+    </div>
+  </div>
+</section>
+
+<style>
+.count{position:relative;overflow:hidden}
+.count::before{-webkit-mask-image:radial-gradient(60% 90% at 50% 50%,#000 10%,transparent 75%);mask-image:radial-gradient(60% 90% at 50% 50%,#000 10%,transparent 75%)}
+.wrap{position:relative}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:8px 0 26px}
+.stat{padding:6px 24px 6px 22px;border-left:1px solid var(--line)}
+.stat b{display:block;font:600 clamp(52px,6.5vw,82px)/1.05 'Bodoni Moda',serif}
+.stat span{display:flex;align-items:center;gap:8px;color:var(--mute)}
+.stat span::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--c)}
+.stat.total b{color:var(--gold)}.stat.total span::before{display:none}
+.mix{display:flex;height:12px;border-radius:999px;overflow:hidden;background:rgba(255,255,255,.06);gap:2px}
+.mix i{background:var(--c)}
+@media (max-width:700px){.stats{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:22px}}
+</style>

@@ -1,0 +1,39 @@
+---
+import { Image } from 'astro:assets';
+import { articles, moreReading } from '../../data/site';
+---
+<section class="band" id="saiba-mais" aria-labelledby="saiba-title">
+  <div class="wrap">
+    <div class="head"><h2 id="saiba-title">Saiba mais</h2></div>
+    <div class="learn">
+      {articles.map((a) => (
+        <article class="card">
+          <a class="media" href={a.href} tabindex="-1" aria-hidden="true">
+            <Image src={a.image} alt={a.imageAlt} widths={[320, 480]} sizes="(max-width: 540px) 92vw, 240px" />
+          </a>
+          <div class="body">
+            <h3><a href={a.href}>{a.title}</a></h3>
+            <p>{a.excerpt}</p>
+            <a class="more" href={a.href} aria-label={`Leia mais: ${a.title}`}>Leia mais →</a>
+          </div>
+        </article>
+      ))}
+    </div>
+    <div class="extra"><span>Mais leituras:</span>
+      {moreReading.map((l) => <a href={l.href}>{l.label}</a>)}
+    </div>
+  </div>
+</section>
+
+<style>
+.learn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.learn .card{flex-direction:row}
+.learn .media{flex:0 0 38%;aspect-ratio:auto;background:#fff}
+.learn .body p{display:-webkit-box;-webkit-line-clamp:4;line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.extra{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px;align-items:center}
+.extra span{color:var(--mute);margin-right:4px}
+.extra a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);text-decoration:none;font-size:15px}
+.extra a:hover{border-color:rgba(255,200,97,.5)}
+@media (max-width:920px){.learn{grid-template-columns:1fr}}
+@media (max-width:540px){.learn .card{flex-direction:column}.learn .media{flex:none;aspect-ratio:16/10}}
+</style>

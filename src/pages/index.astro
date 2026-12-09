@@ -1,0 +1,34 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/sections/Hero.astro';
+import News from '../components/sections/News.astro';
+import Teste from '../components/sections/Teste.astro';
+import Meteoritos from '../components/sections/Meteoritos.astro';
+import Videos from '../components/sections/Videos.astro';
+import SaibaMais from '../components/sections/SaibaMais.astro';
+import Downloads from '../components/sections/Downloads.astro';
+import Contador from '../components/sections/Contador.astro';
+import Equipe from '../components/sections/Equipe.astro';
+import Contato from '../components/sections/Contato.astro';
+import { site } from '../data/site';
+import { buildSchema } from '../data/schema';
+
+const schema = buildSchema(Astro.site!, {
+  url: new URL('/', Astro.site).href,
+  title: site.title,
+  description: site.description,
+  ogImage: new URL('/og-image.jpg', Astro.site).href,
+});
+---
+<Base schema={schema}>
+  <Hero />
+  <News />
+  <Teste />
+  <Meteoritos />
+  <Videos />
+  <SaibaMais />
+  <Downloads />
+  <Contador />
+  <Equipe />
+  <Contato />
+</Base>

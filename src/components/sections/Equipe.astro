@@ -1,0 +1,33 @@
+---
+import { Image } from 'astro:assets';
+import { team, slug } from '../../data/site';
+---
+<section class="band" id="equipe" aria-labelledby="equipe-title">
+  <div class="wrap">
+    <div class="head"><h2 id="equipe-title">Equipe</h2></div>
+    <div class="team">
+      {team.map((m) => (
+        <article class="person" id={slug(m.name)}>
+          <Image src={m.photo} alt={m.name} widths={[360, 480]} sizes="(max-width: 560px) 92vw, (max-width: 920px) 46vw, 380px" />
+          <div>
+            <h3>{m.name}</h3>
+            <p class="role">{m.role}</p>
+            <p>{m.bio}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+.team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.person{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;scroll-margin-top:90px}
+.person :global(img){width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 28%}
+.person div{padding:18px 20px 22px}
+.person h3{margin-bottom:4px}
+.role{color:var(--gold);font-weight:600;margin:0 0 8px}
+.person p:not(.role){color:var(--mute);font-size:15.5px;margin:0}
+@media (max-width:920px){.team{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.team{grid-template-columns:1fr}}
+</style>

@@ -1,0 +1,19 @@
+<section class="band teste" id="teste" aria-labelledby="teste-title">
+  <div class="wrap tgrid">
+    <div class="lens" aria-hidden="true"><span>?</span></div>
+    <div>
+      <h2 id="teste-title">Teste: é um meteorito?</h2>
+      <p class="lede">Encontrou uma pedra diferente e desconfia que ela veio do espaço? Veja, passo a passo, as características que ajudam a reconhecer um meteorito.</p>
+      <a class="btn" href="https://www.meteoritos.com.br/teste-e-um-meteorito/">Fazer o teste</a>
+    </div>
+  </div>
+</section>
+
+<style>
+.teste{background:linear-gradient(180deg,transparent,rgba(255,138,31,.08) 50%,transparent)}
+.tgrid{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center;max-width:980px}
+.lens{width:clamp(140px,17vw,196px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(255,200,97,.5);background:radial-gradient(circle at 35% 30%,rgba(255,200,97,.2),rgba(10,16,41,.92) 66%);box-shadow:0 0 0 12px rgba(255,200,97,.05),0 0 70px rgba(255,138,31,.2)}
+.lens span{font:600 clamp(84px,10vw,118px)/1 'Bodoni Moda',serif;color:var(--gold);transform:translateY(-4%)}
+.lede{margin-bottom:24px}
+@media (max-width:600px){.tgrid{grid-template-columns:1fr}}
+</style>

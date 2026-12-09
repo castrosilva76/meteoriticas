@@ -1,0 +1,82 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/img/logo.png';
+import { nav } from '../data/site';
+const external = (href: string) => /^https?:/.test(href);
+---
+<header class="top">
+  <div class="tb">
+    <a class="brand" href="/" aria-label="Meteoríticas – página inicial">
+      <Image src={logo} alt="Meteoríticas – Astronomia & Meteoritos" width={172} densities={[1, 2]} loading="eager" />
+    </a>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="menu"><i></i>Menu</button>
+    <nav id="menu" aria-label="Menu principal">
+      <ul>
+        {nav.map((item) => item.children ? (
+          <li class="has">
+            <button type="button" aria-expanded="false">{item.label}</button>
+            <ul>
+              {item.children.map((c) => (
+                <li><a href={c.href} rel={external(c.href) ? 'noopener' : undefined}>{c.label}</a></li>
+              ))}
+            </ul>
+          </li>
+        ) : (
+          <li><a class={item.pill ? 'pill' : undefined} href={item.href} rel={external(item.href) ? 'noopener' : undefined}>{item.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:rgba(6,10,26,.8);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.tb{position:relative;max-width:1260px;margin:0 auto;display:flex;align-items:center;gap:16px;padding:10px max(3vw,16px);min-height:70px}
+.brand{flex:none;display:block}.brand img{width:172px;height:auto}
+.burger{display:none;margin-left:auto;align-items:center;gap:10px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--ink);font:600 15px Figtree,sans-serif;cursor:pointer}
+.burger i,.burger i::before,.burger i::after{display:block;width:18px;height:2px;background:currentColor;border-radius:2px;position:relative}
+.burger i::before,.burger i::after{content:"";position:absolute;left:0}.burger i::before{top:-6px}.burger i::after{top:6px}
+nav{margin-left:auto}
+nav ul{list-style:none;margin:0;padding:0}
+nav>ul{display:flex;align-items:center;gap:2px}
+nav a,nav button{display:flex;align-items:center;gap:7px;min-height:44px;padding:0 10px;border-radius:10px;font:500 15px/1.2 Figtree,sans-serif;color:var(--ink);text-decoration:none;background:none;border:0;cursor:pointer;white-space:nowrap;text-align:left}
+nav a:hover,nav button:hover{background:rgba(255,255,255,.07)}
+nav button::after{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg);opacity:.7}
+nav .pill{color:var(--gold);box-shadow:inset 0 0 0 1px rgba(255,200,97,.5);border-radius:999px;padding:0 16px;margin-right:6px}
+.has{position:relative}
+.has>ul{display:none;position:absolute;top:100%;left:0;min-width:250px;padding:8px;background:#0b1230;border:1px solid var(--line);border-radius:14px;box-shadow:0 22px 44px rgba(0,0,0,.5)}
+.has:last-child>ul{left:auto;right:0}
+.has:hover>ul,.has:focus-within>ul,.has.open>ul{display:block}
+.has>ul a{white-space:normal;padding:9px 12px;min-height:42px}
+@media (max-width:1160px){
+  .burger{display:inline-flex}
+  nav{display:none;position:absolute;left:0;right:0;top:100%;background:#070c21;border-bottom:1px solid var(--line);max-height:calc(100vh - 70px);overflow:auto;padding:10px max(3vw,16px) 22px}
+  .top.open nav{display:block}
+  nav>ul{flex-direction:column;align-items:stretch}
+  nav .pill{align-self:flex-start;margin:4px 0 8px}
+  .has>ul{position:static;min-width:0;background:none;border:0;box-shadow:none;padding:0 0 6px 14px}
+  .has:hover>ul,.has:focus-within>ul{display:none}.has.open>ul{display:block}
+}
+</style>
+
+<script>
+  const top = document.querySelector<HTMLElement>('.top')!;
+  const burger = top.querySelector<HTMLButtonElement>('.burger')!;
+  const closeSubs = () => top.querySelectorAll('.has.open').forEach((li) => {
+    li.classList.remove('open');
+    li.firstElementChild?.setAttribute('aria-expanded', 'false');
+  });
+  const closeAll = () => { top.classList.remove('open'); burger.setAttribute('aria-expanded', 'false'); closeSubs(); };
+  burger.addEventListener('click', () => {
+    const o = top.classList.toggle('open');
+    burger.setAttribute('aria-expanded', String(o));
+  });
+  top.querySelectorAll<HTMLButtonElement>('.has>button').forEach((b) => b.addEventListener('click', () => {
+    const li = b.parentElement!, opening = !li.classList.contains('open');
+    closeSubs();
+    if (opening) { li.classList.add('open'); b.setAttribute('aria-expanded', 'true'); }
+  }));
+  top.querySelectorAll('nav a').forEach((a) => a.addEventListener('click', closeAll));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeAll(); });
+  document.addEventListener('click', (e) => { if (!top.contains(e.target as Node)) closeSubs(); });
+</script>

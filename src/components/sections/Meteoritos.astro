@@ -1,0 +1,37 @@
+---
+import { Image } from 'astro:assets';
+import strip from '../../assets/img/meteoritos.jpg';
+---
+<section class="band">
+  <div class="wrap duo">
+    <div class="et">
+      <h2>Tem um ET em seu quintal?</h2>
+      <p class="big">Aposto que quando você leu o título acima, pensou logo em homenzinhos verdes!</p>
+      <p>Certo?! Mas não estou me referindo a estes extraterrestres. Talvez eles até existam, mas refiro-me aos meteoritos…</p>
+      <a class="more" href="https://www.meteoritos.com.br/tem-um-et-em-seu-quintal/">Leia mais →</a>
+    </div>
+    <div id="meteoritos">
+      <h2>Meteoritos</h2>
+      <p class="lede">Meteoritos são fragmentos de corpos extraterrestres que sobrevivem à passagem atmosférica como grandes meteoros (bólidos), atingindo o solo. Podem ser vistos cair ou encontrados no solo.</p>
+      <p>Existem três tipos básicos de meteoritos:</p>
+      <ul class="types"><li>Rochosos</li><li>Metálicos</li><li>Metalo-rochosos (mistos)</li></ul>
+      <a class="more" href="https://www.meteoritos.com.br/meteoritos/">Leia mais →</a>
+      <figure class="strip">
+        <Image src={strip} alt="Três meteoritos sobre fundo preto: um metálico cortado e polido com padrão de linhas cruzadas, um metálico bruto e um com cristais esverdeados dentro do metal" widths={[600]} sizes="(max-width: 780px) 92vw, 560px" />
+        <figcaption>Exemplos de meteoritos</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<style>
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(32px,6vw,88px);align-items:start}
+.big{font:italic 500 clamp(22px,2.3vw,27px)/1.42 'Bodoni Moda',serif;margin-bottom:.7em}
+.et p:not(.big){color:var(--mute)}
+.types{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0 0 20px}
+.types li{padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04);font-size:15px}
+.strip{margin:24px 0 0;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#000}
+.strip :global(img){width:100%;aspect-ratio:3/1;object-fit:cover}
+.strip figcaption{padding:9px 16px;font-size:14px;color:var(--mute);background:#03050d}
+@media (max-width:780px){.duo{grid-template-columns:1fr}}
+</style>

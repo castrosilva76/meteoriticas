@@ -1,0 +1,83 @@
+---
+import '../styles/global.css';
+import SEO from '../components/SEO.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { site } from '../data/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  noindex?: boolean;
+  schema?: object;
+}
+const props = Astro.props;
+---
+<!doctype html>
+<html lang={site.lang}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="generator" content={Astro.generator} />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500..700;1,6..96,500&family=Figtree:wght@400;500;600;700&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500..700;1,6..96,500&family=Figtree:wght@400;500;600;700&display=swap" />
+  <SEO {...props} />
+</head>
+<body>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <Header />
+  <main id="conteudo">
+    <slot />
+  </main>
+  <Footer />
+
+  <style is:global>
+    #sky{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+  </style>
+  <script>
+    // Céu estrelado com meteoros ocasionais (desligado com "reduzir movimento").
+    const c = document.getElementById('sky') as HTMLCanvasElement;
+    const x = c.getContext('2d')!;
+    const off = document.createElement('canvas'), ox = off.getContext('2d')!;
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let W = 0, H = 0, d = 1;
+    let m: { x: number; y: number; vx: number; vy: number; t: number } | null = null;
+    const paint = () => { x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, c.width, c.height); x.drawImage(off, 0, 0); x.setTransform(d, 0, 0, d, 0, 0); };
+    const stars = () => {
+      d = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight;
+      for (const k of [c, off]) { k.width = Math.round(W * d); k.height = Math.round(H * d); }
+      ox.setTransform(d, 0, 0, d, 0, 0); ox.clearRect(0, 0, W, H);
+      const n = Math.round(W * H / 2300);
+      for (let i = 0; i < n; i++) {
+        const big = Math.random() < .05, r = Math.random();
+        ox.globalAlpha = big ? .9 : Math.random() * .55 + .18;
+        ox.fillStyle = r < .1 ? '#ffe2b5' : r < .28 ? '#c3d3ff' : '#f4f6ff';
+        ox.beginPath(); ox.arc(Math.random() * W, Math.random() * H, big ? Math.random() * .7 + 1 : Math.random() * .8 + .3, 0, 6.283); ox.fill();
+      }
+      paint();
+    };
+    const step = () => {
+      if (!m) return;
+      paint(); m.t++; m.x += m.vx; m.y += m.vy;
+      const L = Math.min(m.t, 18), f = m.t > 38 ? Math.max(0, 1 - (m.t - 38) / 20) : 1, tx = m.x - m.vx * L, ty = m.y - m.vy * L;
+      const g = x.createLinearGradient(m.x, m.y, tx, ty);
+      g.addColorStop(0, `rgba(255,238,205,${.95 * f})`); g.addColorStop(.3, `rgba(255,138,31,${.6 * f})`); g.addColorStop(1, 'rgba(255,138,31,0)');
+      x.strokeStyle = g; x.lineWidth = 1.8; x.lineCap = 'round'; x.beginPath(); x.moveTo(m.x, m.y); x.lineTo(tx, ty); x.stroke();
+      if (m.t < 58) requestAnimationFrame(step); else { paint(); m = null; setTimeout(fly, 5000 + Math.random() * 7000); }
+    };
+    const fly = () => {
+      if (document.hidden) { setTimeout(fly, 4000); return; }
+      m = { x: W * (.3 + Math.random() * .65), y: H * Math.random() * .32, vx: -(6 + Math.random() * 4), vy: 2.6 + Math.random() * 2, t: 0 };
+      step();
+    };
+    stars();
+    let rz: number | undefined;
+    addEventListener('resize', () => { clearTimeout(rz); rz = window.setTimeout(() => { if (innerWidth !== W || Math.abs(innerHeight - H) > 140) stars(); }, 150); });
+    if (!still) setTimeout(fly, 1800);
+  </script>
+</body>
+</html>

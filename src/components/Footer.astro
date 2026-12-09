@@ -1,0 +1,35 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/img/logo.png';
+import { site } from '../data/site';
+const year = new Date().getFullYear();
+---
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <Image src={logo} alt="Meteoríticas" width={150} densities={[1, 2]} />
+      <nav class="fnav" aria-label="Rodapé">
+        <a href="/#noticias">Notícias</a>
+        <a href="/#saiba-mais">Saiba mais</a>
+        <a href={site.social.flickr} rel="noopener">Galeria no Flickr</a>
+        <a href="/#equipe">Equipe</a>
+        <a href="/#contato">Contato</a>
+      </nav>
+    </div>
+    <p class="addr">
+      Museu Nacional e UFRJ · Rio de Janeiro, RJ ·
+      <a href={`mailto:${site.email}`}>{site.email}</a>
+    </p>
+    <p>Copyright © {year} {site.name}. Todos os direitos reservados.</p>
+  </div>
+</footer>
+
+<style>
+footer{border-top:1px solid var(--line);padding:34px max(5vw,18px) 40px;background:rgba(3,5,13,.88)}
+.fgrid{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:18px 32px}
+footer img{width:150px;height:auto}
+footer p{margin:0;color:var(--mute);font-size:14px}
+.addr{margin-top:22px!important;margin-bottom:6px!important}
+footer a{color:var(--mute)}footer a:hover{color:var(--ink)}
+.fnav{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:14px}
+</style>
