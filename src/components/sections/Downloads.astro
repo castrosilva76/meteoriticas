@@ -1,5 +1,6 @@
 ---
-import { downloads } from '../../data/site';
+import { getInicio } from '../../lib/conteudo';
+const { downloads } = await getInicio();
 const icons: Record<string, string> = {
   slides: '<rect x="6" y="8" width="36" height="24" rx="2"/><path d="M24 32v8M16 42l8-6 8 6M13 24l7-7 5 5 9-9"/>',
   doc: '<path d="M12 5h17l9 9v29H12z"/><path d="M29 5v9h9M18 22h14M18 28h14M18 34h9"/>',
@@ -9,10 +10,10 @@ const icons: Record<string, string> = {
 ---
 <section class="band" id="downloads" aria-labelledby="downloads-title">
   <div class="wrap">
-    <div class="head"><div><h2 id="downloads-title">Downloads</h2><p class="lede">Baixe apresentações, artigos, entre outros materiais informativos!</p></div></div>
+    <div class="head"><div><h2 id="downloads-title">{downloads.titulo}</h2>{downloads.texto && <p class="lede">{downloads.texto}</p>}</div></div>
     <div class="dl">
-      {downloads.map((d) => (
-        <a href={d.href}><svg viewBox="0 0 48 48" aria-hidden="true" set:html={icons[d.icon]} /><b>{d.title}</b><span>Ver arquivos →</span></a>
+      {downloads.itens.map((d) => (
+        <a href={d.link}><svg viewBox="0 0 48 48" aria-hidden="true" set:html={icons[d.icone]} /><b>{d.titulo}</b><span>Ver arquivos →</span></a>
       ))}
     </div>
   </div>

@@ -1,25 +1,31 @@
 ---
-import { site } from '../../data/site';
+import { getConfig, getInicio } from '../../lib/conteudo';
+const [cfg, { contato }] = await Promise.all([getConfig(), getInicio()]);
 // Para receber as mensagens por um serviço de formulários (Formspree, Getform,
 // Netlify Forms…), defina PUBLIC_FORM_ENDPOINT no arquivo .env. Sem ele, o
 // formulário abre o programa de e-mail do visitante já com a mensagem pronta.
 const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT ?? '';
+// "@usuario" a partir do link da rede social (youtube.com/@x ou instagram.com/x/).
+const arroba = (url: string, fallback: string) => {
+  const user = url.match(/\.com\/@?([^/?#]+)/)?.[1];
+  return user ? `@${user}` : fallback;
+};
 const ch = [
-  { label: 'Instagram', sub: '@meteoriticas.br', href: site.social.instagram, icon: '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6"/>' },
-  { label: 'Facebook', sub: 'Meteoríticas', href: site.social.facebook, icon: '<path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z"/>' },
-  { label: 'YouTube', sub: '@Meteoriticas', href: site.social.youtube, icon: '<rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10 9l5 3-5 3z"/>' },
-  { label: 'Podcast', sub: 'Spotify', href: site.social.spotify, icon: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>' },
-  { label: 'WhatsApp', sub: site.phoneDisplay, href: site.whatsapp, icon: '<path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a4 4 0 0 1-2-2l.8-1-1-2z"/>' },
-  { label: 'E-mail', sub: site.email, href: `mailto:${site.email}`, icon: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>' },
-  { label: 'E-mail', sub: site.emailAlt, href: `mailto:${site.emailAlt}`, icon: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>' },
+  { label: 'Instagram', sub: arroba(cfg.instagram, 'Instagram'), href: cfg.instagram, icon: '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6"/>' },
+  { label: 'Facebook', sub: cfg.nome, href: cfg.facebook, icon: '<path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z"/>' },
+  { label: 'YouTube', sub: arroba(cfg.youtube, 'YouTube'), href: cfg.youtube, icon: '<rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10 9l5 3-5 3z"/>' },
+  { label: 'Podcast', sub: 'Spotify', href: cfg.spotify, icon: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>' },
+  { label: 'WhatsApp', sub: cfg.telefoneExibicao, href: cfg.whatsapp, icon: '<path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a4 4 0 0 1-2-2l.8-1-1-2z"/>' },
+  { label: 'E-mail', sub: cfg.email, href: cfg.email && `mailto:${cfg.email}`, icon: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>' },
+  { label: 'E-mail', sub: cfg.emailAlternativo, href: cfg.emailAlternativo && `mailto:${cfg.emailAlternativo}`, icon: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>' },
   { label: 'Analytical Images of Meteorites', sub: 'aimeteorites.com', href: 'http://www.aimeteorites.com/', icon: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/>' },
-];
+].filter((c) => c.href);
 ---
 <section class="band" id="contato" aria-labelledby="contato-title">
   <div class="wrap">
-    <div class="head"><div><h2 id="contato-title">Fale conosco</h2><p class="lede">Preencha o formulário abaixo e retornaremos para você em breve!</p></div></div>
+    <div class="head"><div><h2 id="contato-title">{contato.titulo}</h2>{contato.texto && <p class="lede">{contato.texto}</p>}</div></div>
     <div class="cgrid">
-      <form id="form" method="post" action={endpoint || undefined} data-endpoint={endpoint} data-mail={site.email} novalidate>
+      <form id="form" method="post" action={endpoint || undefined} data-endpoint={endpoint} data-mail={cfg.email} novalidate>
         <div class="row">
           <label><span>Seu nome <b class="req" aria-hidden="true">*</b></span><input name="nome" required autocomplete="name" /></label>
           <label><span>Seu e-mail <b class="req" aria-hidden="true">*</b></span><input name="email" type="email" required autocomplete="email" /></label>

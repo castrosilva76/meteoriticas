@@ -1,44 +1,22 @@
 ---
-import { Image } from 'astro:assets';
-import { news, formatDate } from '../../data/site';
+import NewsCard from '../NewsCard.astro';
+import { getInicio, getNoticias } from '../../lib/conteudo';
+const [inicio, noticias] = await Promise.all([getInicio(), getNoticias()]);
 ---
 <section class="band" id="noticias" aria-labelledby="noticias-title">
   <div class="wrap">
     <div class="head">
-      <h2 id="noticias-title">Fique por dentro do que acontece no seu universo</h2>
-      <a class="more" href="https://www.meteoritos.com.br/#noticias">Todas as notícias →</a>
+      <h2 id="noticias-title">{inicio.noticias.titulo}</h2>
+      <a class="more" href="/noticias/">Todas as notícias →</a>
     </div>
     <div class="grid3">
-      {news.map((n) => (
-        <article class="card">
-          {n.image ? (
-            <a class="media" href={n.href} tabindex="-1" aria-hidden="true">
-              <Image src={n.image} alt={n.imageAlt ?? ''} widths={[400, 640]} sizes="(max-width: 600px) 92vw, (max-width: 920px) 46vw, 380px" />
-            </a>
-          ) : (
-            <a class="media ph" href={n.href} tabindex="-1" aria-hidden="true">
-              <svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMax slice"><g fill="none" stroke="#ffc861"><ellipse cx="200" cy="250" rx="60" ry="22" opacity=".55"/><ellipse cx="200" cy="250" rx="115" ry="42" opacity=".35"/><ellipse cx="200" cy="250" rx="180" ry="66" opacity=".2"/><ellipse cx="200" cy="250" rx="260" ry="95" opacity=".1"/></g></svg>
-              <b>{n.badge}</b>
-            </a>
-          )}
-          <div class="body">
-            <p class="meta">{n.category} · <time datetime={n.date}>{formatDate(n.date)}</time></p>
-            <h3><a href={n.href}>{n.title}</a></h3>
-            <p>{n.excerpt}</p>
-            <a class="more" href={n.href} aria-label={`Leia: ${n.title}`}>Leia →</a>
-          </div>
-        </article>
-      ))}
+      {noticias.slice(0, 3).map((n) => <NewsCard n={n} />)}
     </div>
   </div>
 </section>
 
 <style>
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
-.meta{font-size:14px;color:var(--gold);margin-bottom:8px}
-.ph{display:grid;place-items:center;text-decoration:none;background:radial-gradient(120% 90% at 50% 115%,#2a367a,#0b1230 70%)}
-.ph svg{position:absolute;inset:0;width:100%;height:100%}
-.ph b{position:relative;font:600 56px/1 'Bodoni Moda',serif;color:var(--gold)}
 @media (max-width:920px){.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:600px){.grid3{grid-template-columns:1fr}}
 </style>

@@ -3,19 +3,23 @@ import '../styles/global.css';
 import SEO from '../components/SEO.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import { site } from '../data/site';
+import { LANG } from '../data/site';
 
 interface Props {
   title?: string;
   description?: string;
   image?: string;
+  imageAlt?: string;
   noindex?: boolean;
   schema?: object;
+  type?: 'website' | 'article';
+  publishedTime?: string;
+  section?: string;
 }
 const props = Astro.props;
 ---
 <!doctype html>
-<html lang={site.lang}>
+<html lang={LANG}>
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />

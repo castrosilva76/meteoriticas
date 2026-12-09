@@ -1,27 +1,37 @@
 ---
 import { Image } from 'astro:assets';
-import { articles, moreReading } from '../../data/site';
+import { getArtigos, hrefDe } from '../../lib/conteudo';
+const artigos = await getArtigos();
+const cards = artigos.filter((a) => a.data.destaque);
+const extras = artigos.filter((a) => !a.data.destaque);
 ---
 <section class="band" id="saiba-mais" aria-labelledby="saiba-title">
   <div class="wrap">
     <div class="head"><h2 id="saiba-title">Saiba mais</h2></div>
     <div class="learn">
-      {articles.map((a) => (
-        <article class="card">
-          <a class="media" href={a.href} tabindex="-1" aria-hidden="true">
-            <Image src={a.image} alt={a.imageAlt} widths={[320, 480]} sizes="(max-width: 540px) 92vw, 240px" />
-          </a>
-          <div class="body">
-            <h3><a href={a.href}>{a.title}</a></h3>
-            <p>{a.excerpt}</p>
-            <a class="more" href={a.href} aria-label={`Leia mais: ${a.title}`}>Leia mais →</a>
-          </div>
-        </article>
-      ))}
+      {cards.map((a) => {
+        const href = hrefDe(a);
+        return (
+          <article class="card">
+            {a.data.imagem && (
+              <a class="media" href={href} tabindex="-1" aria-hidden="true">
+                <Image src={a.data.imagem} alt={a.data.textoAlternativo} widths={[320, 480]} sizes="(max-width: 540px) 92vw, 240px" />
+              </a>
+            )}
+            <div class="body">
+              <h3><a href={href}>{a.data.titulo}</a></h3>
+              <p>{a.data.resumo}</p>
+              <a class="more" href={href} aria-label={`Leia mais: ${a.data.titulo}`}>Leia mais →</a>
+            </div>
+          </article>
+        );
+      })}
     </div>
-    <div class="extra"><span>Mais leituras:</span>
-      {moreReading.map((l) => <a href={l.href}>{l.label}</a>)}
-    </div>
+    {extras.length > 0 && (
+      <div class="extra"><span>Mais leituras:</span>
+        {extras.map((a) => <a href={hrefDe(a)}>{a.data.titulo}</a>)}
+      </div>
+    )}
   </div>
 </section>
 

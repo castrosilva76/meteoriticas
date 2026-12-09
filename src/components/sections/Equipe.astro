@@ -1,18 +1,19 @@
 ---
 import { Image } from 'astro:assets';
-import { team, slug } from '../../data/site';
+import { getEquipe } from '../../lib/conteudo';
+const equipe = await getEquipe();
 ---
 <section class="band" id="equipe" aria-labelledby="equipe-title">
   <div class="wrap">
     <div class="head"><h2 id="equipe-title">Equipe</h2></div>
     <div class="team">
-      {team.map((m) => (
-        <article class="person" id={slug(m.name)}>
-          <Image src={m.photo} alt={m.name} widths={[360, 480]} sizes="(max-width: 560px) 92vw, (max-width: 920px) 46vw, 380px" />
+      {equipe.map(({ id, data: m }) => (
+        <article class="person" id={id}>
+          <Image src={m.foto} alt={m.nome} widths={[360, 480]} sizes="(max-width: 560px) 92vw, (max-width: 920px) 46vw, 380px" />
           <div>
-            <h3>{m.name}</h3>
-            <p class="role">{m.role}</p>
-            <p>{m.bio}</p>
+            <h3>{m.nome}</h3>
+            {m.cargo && <p class="role">{m.cargo}</p>}
+            {m.bio && <p>{m.bio}</p>}
           </div>
         </article>
       ))}

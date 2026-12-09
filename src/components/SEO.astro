@@ -1,5 +1,6 @@
 ---
-import { site } from '../data/site';
+import { getConfig } from '../lib/conteudo';
+import { LANG, LOCALE, THEME_COLOR } from '../data/site';
 
 interface Props {
   title?: string;
@@ -8,43 +9,53 @@ interface Props {
   imageAlt?: string;
   noindex?: boolean;
   schema?: object;
+  type?: 'website' | 'article';
+  publishedTime?: string;
+  section?: string;
 }
 
+const cfg = await getConfig();
 const {
-  title = site.title,
-  description = site.description,
+  title,
+  description = cfg.descricaoSEO,
   image = '/og-image.jpg',
-  imageAlt = 'Meteoríticas – Astronomia & Meteoritos: um meteorito com rastro de fogo sobre o céu noturno',
+  imageAlt = `${cfg.tituloSEO}: um meteorito com rastro de fogo sobre o céu noturno`,
   noindex = false,
   schema,
+  type = 'website',
+  publishedTime,
+  section,
 } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const ogImage = new URL(image, Astro.site).href;
-const fullTitle = title === site.title ? title : `${title} | ${site.name}`;
+const isDefaultImage = image === '/og-image.jpg';
+const fullTitle = title ? `${title} | ${cfg.nome}` : cfg.tituloSEO;
 ---
 <title>{fullTitle}</title>
 <meta name="description" content={description} />
-<meta name="keywords" content={site.keywords.join(', ')} />
-<meta name="author" content={site.name} />
+{cfg.palavrasChave.length > 0 && <meta name="keywords" content={cfg.palavrasChave.join(', ')} />}
+<meta name="author" content={cfg.nome} />
 <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'} />
 <link rel="canonical" href={canonical} />
-<link rel="alternate" hreflang="pt-BR" href={canonical} />
+<link rel="alternate" hreflang={LANG} href={canonical} />
 <link rel="alternate" hreflang="x-default" href={canonical} />
 <link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />
 
-<meta property="og:type" content="website" />
-<meta property="og:site_name" content={site.name} />
-<meta property="og:locale" content={site.locale} />
+<meta property="og:type" content={type} />
+<meta property="og:site_name" content={cfg.nome} />
+<meta property="og:locale" content={LOCALE} />
 <meta property="og:url" content={canonical} />
 <meta property="og:title" content={fullTitle} />
 <meta property="og:description" content={description} />
 <meta property="og:image" content={ogImage} />
 <meta property="og:image:secure_url" content={ogImage} />
-<meta property="og:image:type" content="image/jpeg" />
-<meta property="og:image:width" content="1200" />
-<meta property="og:image:height" content="630" />
+{isDefaultImage && <meta property="og:image:type" content="image/jpeg" />}
+{isDefaultImage && <meta property="og:image:width" content="1200" />}
+{isDefaultImage && <meta property="og:image:height" content="630" />}
 <meta property="og:image:alt" content={imageAlt} />
+{publishedTime && <meta property="article:published_time" content={publishedTime} />}
+{section && <meta property="article:section" content={section} />}
 
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content={fullTitle} />
@@ -52,7 +63,7 @@ const fullTitle = title === site.title ? title : `${title} | ${site.name}`;
 <meta name="twitter:image" content={ogImage} />
 <meta name="twitter:image:alt" content={imageAlt} />
 
-<meta name="theme-color" content={site.themeColor} />
+<meta name="theme-color" content={THEME_COLOR} />
 <meta name="color-scheme" content="dark" />
 <meta name="format-detection" content="telephone=no" />
 <meta name="geo.region" content="BR-RJ" />

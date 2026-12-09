@@ -1,8 +1,18 @@
 ---
 import { Image } from 'astro:assets';
 import logo from '../assets/img/logo.png';
-import { nav } from '../data/site';
-const external = (href: string) => /^https?:/.test(href);
+import { nav, type NavLink } from '../data/site';
+import { getArtigos, getInicio, hrefDe, ehExterno as external } from '../lib/conteudo';
+
+const [artigos, inicio] = await Promise.all([getArtigos(), getInicio()]);
+const dinamicos: Record<string, NavLink[]> = {
+  artigos: artigos.map((a) => ({ label: a.data.titulo, href: hrefDe(a) })),
+  downloads: inicio.downloads.itens.map((d) => ({ label: d.titulo, href: d.link })),
+};
+const menu = nav.map((item) => ({
+  ...item,
+  children: typeof item.children === 'string' ? dinamicos[item.children] : item.children,
+}));
 ---
 <header class="top">
   <div class="tb">
@@ -12,7 +22,7 @@ const external = (href: string) => /^https?:/.test(href);
     <button class="burger" type="button" aria-expanded="false" aria-controls="menu"><i></i>Menu</button>
     <nav id="menu" aria-label="Menu principal">
       <ul>
-        {nav.map((item) => item.children ? (
+        {menu.map((item) => item.children?.length ? (
           <li class="has">
             <button type="button" aria-expanded="false">{item.label}</button>
             <ul>

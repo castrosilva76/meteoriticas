@@ -10,15 +10,21 @@ import Downloads from '../components/sections/Downloads.astro';
 import Contador from '../components/sections/Contador.astro';
 import Equipe from '../components/sections/Equipe.astro';
 import Contato from '../components/sections/Contato.astro';
-import { site } from '../data/site';
-import { buildSchema } from '../data/schema';
+import { getConfig, getEquipe, getNoticias, getArtigos, hrefDe } from '../lib/conteudo';
+import { baseGraph, pessoas, pagina, listaNoticias, listaArtigos, podcast, grafo } from '../data/schema';
 
-const schema = buildSchema(Astro.site!, {
-  url: new URL('/', Astro.site).href,
-  title: site.title,
-  description: site.description,
-  ogImage: new URL('/og-image.jpg', Astro.site).href,
-});
+const base = Astro.site!;
+const [cfg, equipe, noticias, artigos] = await Promise.all([getConfig(), getEquipe(), getNoticias(), getArtigos()]);
+const url = new URL('/', base).href;
+
+const schema = grafo(
+  baseGraph(base, cfg, equipe),
+  pagina(base, { url, title: cfg.tituloSEO, description: cfg.descricaoSEO, image: new URL('/og-image.jpg', base).href }),
+  pessoas(base, equipe),
+  listaNoticias(base, noticias.slice(0, 3), hrefDe),
+  listaArtigos(base, artigos, hrefDe),
+  podcast(base, cfg),
+);
 ---
 <Base schema={schema}>
   <Hero />

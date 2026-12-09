@@ -1,0 +1,8 @@
+// Configuração da Cloudflare Workers (o build do Astro completa o resto).
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "meteoriticas",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": { "enabled": true }
+}

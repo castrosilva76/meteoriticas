@@ -1,10 +1,14 @@
+---
+import { getInicio } from '../../lib/conteudo';
+const { teste } = await getInicio();
+---
 <section class="band teste" id="teste" aria-labelledby="teste-title">
   <div class="wrap tgrid">
     <div class="lens" aria-hidden="true"><span>?</span></div>
     <div>
-      <h2 id="teste-title">Teste: é um meteorito?</h2>
-      <p class="lede">Encontrou uma pedra diferente e desconfia que ela veio do espaço? Veja, passo a passo, as características que ajudam a reconhecer um meteorito.</p>
-      <a class="btn" href="https://www.meteoritos.com.br/teste-e-um-meteorito/">Fazer o teste</a>
+      <h2 id="teste-title">{teste.titulo}</h2>
+      <p class="lede">{teste.texto}</p>
+      {teste.link && <a class="btn" href={teste.link}>{teste.botao || 'Fazer o teste'}</a>}
     </div>
   </div>
 </section>

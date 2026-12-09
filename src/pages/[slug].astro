@@ -1,0 +1,87 @@
+---
+// Páginas próprias no endereço raiz (/<endereço>/), como no site WordPress:
+// páginas livres, notícias e artigos que não apontam para um link externo.
+import { render } from 'astro:content';
+import Artigo from '../layouts/Artigo.astro';
+import { getConfig, getEquipe, getNoticias, getArtigos, getPaginas, formatarData } from '../lib/conteudo';
+import { baseGraph, pagina, artigo, grafo } from '../data/schema';
+
+export async function getStaticPaths() {
+  const [paginas, noticias, artigos] = await Promise.all([getPaginas(), getNoticias(), getArtigos()]);
+  const rotas = [
+    ...paginas.map((entry) => ({ params: { slug: entry.id }, props: { kind: 'pagina' as const, entry } })),
+    ...noticias.filter((n) => !n.data.linkExterno).map((entry) => ({ params: { slug: entry.id }, props: { kind: 'noticia' as const, entry } })),
+    ...artigos.filter((a) => !a.data.linkExterno).map((entry) => ({ params: { slug: entry.id }, props: { kind: 'artigo' as const, entry } })),
+  ];
+  const vistos = new Set<string>();
+  for (const r of rotas) {
+    if (vistos.has(r.params.slug) || ['noticias', 'keystatic', 'api'].includes(r.params.slug)) {
+      throw new Error(`O endereço "/${r.params.slug}/" está sendo usado por mais de um item (ou é reservado). Mude o endereço de um deles no painel.`);
+    }
+    vistos.add(r.params.slug);
+  }
+  return rotas;
+}
+
+const { kind, entry } = Astro.props;
+const { Content } = await render(entry);
+const base = Astro.site!;
+const [cfg, equipe] = await Promise.all([getConfig(), getEquipe()]);
+const url = new URL(`/${entry.id}/`, base).href;
+const defaultOg = new URL('/og-image.jpg', base).href;
+
+let title: string, description: string, ogImage = defaultOg;
+let crumbs: { name: string; href: string }[] = [];
+let extra: object[] = [];
+let kicker: string | undefined, date: string | undefined, image, imageAlt: string | undefined;
+
+if (kind === 'pagina') {
+  title = entry.data.titulo;
+  description = entry.data.descricao;
+  crumbs = [{ name: title, href: url }];
+} else if (kind === 'noticia') {
+  const d = entry.data;
+  title = d.titulo; description = d.resumo; kicker = d.categoria; date = d.data;
+  image = d.imagem ?? undefined; imageAlt = d.textoAlternativo;
+  if (image) ogImage = new URL(image.src, base).href;
+  crumbs = [{ name: 'Notícias', href: '/noticias/' }, { name: title, href: url }];
+  extra = [artigo(base, { url, type: 'NewsArticle', headline: title, description, image: ogImage, datePublished: date, section: kicker })];
+} else {
+  const d = entry.data;
+  title = d.titulo; description = d.resumo; kicker = 'Saiba mais';
+  image = d.imagem ?? undefined; imageAlt = d.textoAlternativo;
+  if (image) ogImage = new URL(image.src, base).href;
+  crumbs = [{ name: 'Saiba mais', href: '/#saiba-mais' }, { name: title, href: url }];
+  extra = [artigo(base, { url, type: 'Article', headline: title, description, image: ogImage })];
+}
+
+const schema = grafo(
+  baseGraph(base, cfg, equipe),
+  pagina(base, {
+    url, title, description, image: ogImage,
+    crumbs: crumbs.map((c) => ({ name: c.name, url: new URL(c.href, base).href })),
+  }),
+  extra,
+);
+---
+<Artigo
+  title={title}
+  description={description}
+  schema={schema}
+  crumbs={crumbs}
+  kicker={kicker}
+  date={date}
+  dateLabel={date && formatarData(date)}
+  image={image}
+  imageAlt={imageAlt}
+  ogImage={ogImage}
+  type={kind === 'pagina' ? 'website' : 'article'}
+  section={kind === 'noticia' ? kicker : undefined}
+>
+  <Content />
+  {kind === 'noticia' && <p slot="after" class="back"><a class="more" href="/noticias/">← Todas as notícias</a></p>}
+</Artigo>
+
+<style>
+.back{margin-top:40px}
+</style>

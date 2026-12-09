@@ -1,0 +1,65 @@
+---
+// Layout das páginas com texto (notícias, artigos e páginas livres).
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Base from './Base.astro';
+import '../styles/prose.css';
+
+interface Props {
+  title: string;
+  description: string;
+  schema: object;
+  crumbs: { name: string; href: string }[];
+  kicker?: string;
+  date?: string;
+  dateLabel?: string;
+  image?: ImageMetadata;
+  imageAlt?: string;
+  ogImage: string;
+  type?: 'website' | 'article';
+  section?: string;
+}
+const p = Astro.props;
+---
+<Base title={p.title} description={p.description} schema={p.schema} image={p.ogImage} imageAlt={p.imageAlt || p.title} type={p.type} publishedTime={p.date} section={p.section}>
+  <article class="band art">
+    <div class="wrap narrow">
+      <nav class="crumbs" aria-label="Você está em">
+        <ol>
+          <li><a href="/">Início</a></li>
+          {p.crumbs.map((c, i) => (
+            <li>{i === p.crumbs.length - 1 ? <span aria-current="page">{c.name}</span> : <a href={c.href}>{c.name}</a>}</li>
+          ))}
+        </ol>
+      </nav>
+      <header class="ah">
+        {(p.kicker || p.date) && (
+          <p class="kicker">{p.kicker}{p.kicker && p.date && ' · '}{p.date && <time datetime={p.date}>{p.dateLabel}</time>}</p>
+        )}
+        <h1>{p.title}</h1>
+        <p class="lede">{p.description}</p>
+      </header>
+      {p.image && (
+        <figure class="cover">
+          <Image src={p.image} alt={p.imageAlt ?? ''} widths={[480, 800, 1100]} sizes="(max-width: 860px) 92vw, 820px" loading="eager" fetchpriority="high" />
+        </figure>
+      )}
+      <div class="prose">
+        <slot />
+      </div>
+      <slot name="after" />
+    </div>
+  </article>
+</Base>
+
+<style>
+.narrow{max-width:820px}
+.crumbs ol{display:flex;flex-wrap:wrap;gap:4px 10px;list-style:none;padding:0;margin:0 0 26px;font-size:14px;color:var(--mute)}
+.crumbs li+li::before{content:"›";margin-right:10px;opacity:.6}
+.crumbs a{color:var(--mute);text-decoration:none}.crumbs a:hover{color:var(--ink);text-decoration:underline}
+.kicker{color:var(--gold);font-size:15px;margin-bottom:12px}
+h1{font-size:clamp(38px,5.4vw,64px)}
+.ah .lede{font-size:20px;margin-bottom:30px}
+.cover{margin:0 0 36px;border-radius:18px;overflow:hidden;border:1px solid var(--line)}
+.cover :global(img){width:100%;height:auto}
+</style>

@@ -1,0 +1,38 @@
+---
+import Base from '../layouts/Base.astro';
+import NewsCard from '../components/NewsCard.astro';
+import { getConfig, getEquipe, getNoticias, hrefDe } from '../lib/conteudo';
+import { baseGraph, pagina, listaNoticias, grafo } from '../data/schema';
+
+const base = Astro.site!;
+const [cfg, equipe, noticias] = await Promise.all([getConfig(), getEquipe(), getNoticias()]);
+const url = new URL('/noticias/', base).href;
+const title = 'Notícias';
+const description = `Notícias sobre meteoritos e astronomia no Brasil e no mundo, publicadas pelas ${cfg.nome}.`;
+
+const schema = grafo(
+  baseGraph(base, cfg, equipe),
+  pagina(base, { url, title, description, image: new URL('/og-image.jpg', base).href, type: 'CollectionPage', crumbs: [{ name: title, url }] }),
+  listaNoticias(base, noticias, hrefDe, '/noticias/#lista'),
+);
+---
+<Base title={title} description={description} schema={schema}>
+  <section class="band">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Você está em"><a href="/">Início</a> › <span aria-current="page">{title}</span></nav>
+      <div class="head"><div><h1>{title}</h1><p class="lede">{description}</p></div></div>
+      <div class="grid3">
+        {noticias.map((n) => <NewsCard n={n} heading="h2" />)}
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+.crumbs{font-size:14px;color:var(--mute);margin-bottom:26px}
+.crumbs a{color:var(--mute)}
+h1{font-size:clamp(40px,5.4vw,64px);margin:0}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+@media (max-width:920px){.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.grid3{grid-template-columns:1fr}}
+</style>

@@ -1,0 +1,50 @@
+hero:
+  titulo: "Meteoríticas"
+  subtitulo: "Astronomia & Meteoritos"
+  texto: "Meteoritos são fragmentos de corpos extraterrestres que sobrevivem à passagem pela atmosfera e chegam ao solo. Aqui você encontra notícias, materiais e a equipe que estuda essas rochas no Museu Nacional e na UFRJ."
+noticias:
+  titulo: "Fique por dentro do que acontece no seu universo"
+teste:
+  titulo: "Teste: é um meteorito?"
+  texto: "Encontrou uma pedra diferente e desconfia que ela veio do espaço? Veja, passo a passo, as características que ajudam a reconhecer um meteorito."
+  link: "https://www.meteoritos.com.br/teste-e-um-meteorito/"
+  botao: "Fazer o teste"
+et:
+  titulo: "Tem um ET em seu quintal?"
+  destaque: "Aposto que quando você leu o título acima, pensou logo em homenzinhos verdes!"
+  texto: "Certo?! Mas não estou me referindo a estes extraterrestres. Talvez eles até existam, mas refiro-me aos meteoritos…"
+  link: "https://www.meteoritos.com.br/tem-um-et-em-seu-quintal/"
+meteoritos:
+  titulo: "Meteoritos"
+  texto: "Meteoritos são fragmentos de corpos extraterrestres que sobrevivem à passagem atmosférica como grandes meteoros (bólidos), atingindo o solo. Podem ser vistos cair ou encontrados no solo."
+  tipos:
+    - "Rochosos"
+    - "Metálicos"
+    - "Metalo-rochosos (mistos)"
+  link: "https://www.meteoritos.com.br/meteoritos/"
+  legenda: "Exemplos de meteoritos"
+videos:
+  titulo: "Vídeos"
+  texto: "Entrevistas, reportagens e conversas sobre meteoritos e astronomia, no YouTube e no podcast das Meteoríticas."
+  youtubeId: "KQbDWYvLTsY"
+  descricaoImagem: "Maria Elizabeth Zucolotto mostra meteoritos em um programa de TV"
+  playlist: "https://www.meteoritos.com.br/lista-de-reproducao/"
+downloads:
+  titulo: "Downloads"
+  texto: "Baixe apresentações, artigos, entre outros materiais informativos!"
+  itens:
+    - titulo: "Apresentações & pôsteres"
+      link: "https://www.meteoritos.com.br/apresentacoes-posteres/"
+      icone: "slides"
+    - titulo: "Artigos & resumos"
+      link: "https://www.meteoritos.com.br/artigos-resumos/"
+      icone: "doc"
+    - titulo: "Trabalhos acadêmicos"
+      link: "https://www.meteoritos.com.br/trabalhos-academicos/"
+      icone: "cap"
+    - titulo: "Extras"
+      link: "https://www.meteoritos.com.br/extras/"
+      icone: "star"
+contato:
+  titulo: "Fale conosco"
+  texto: "Preencha o formulário abaixo e retornaremos para você em breve!"

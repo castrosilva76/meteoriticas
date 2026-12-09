@@ -1,26 +1,28 @@
 ---
 import { Image } from 'astro:assets';
 import logo from '../assets/img/logo.png';
-import { site } from '../data/site';
+import { getConfig, getPaginas } from '../lib/conteudo';
+const [cfg, paginas] = await Promise.all([getConfig(), getPaginas()]);
 const year = new Date().getFullYear();
 ---
 <footer>
   <div class="wrap">
     <div class="fgrid">
-      <Image src={logo} alt="Meteoríticas" width={150} densities={[1, 2]} />
+      <Image src={logo} alt={cfg.nome} width={150} densities={[1, 2]} />
       <nav class="fnav" aria-label="Rodapé">
-        <a href="/#noticias">Notícias</a>
+        <a href="/noticias/">Notícias</a>
         <a href="/#saiba-mais">Saiba mais</a>
-        <a href={site.social.flickr} rel="noopener">Galeria no Flickr</a>
+        {paginas.map((p) => <a href={`/${p.id}/`}>{p.data.titulo}</a>)}
+        {cfg.flickr && <a href={cfg.flickr} rel="noopener">Galeria no Flickr</a>}
         <a href="/#equipe">Equipe</a>
         <a href="/#contato">Contato</a>
       </nav>
     </div>
     <p class="addr">
-      Museu Nacional e UFRJ · Rio de Janeiro, RJ ·
-      <a href={`mailto:${site.email}`}>{site.email}</a>
+      Museu Nacional e UFRJ · Rio de Janeiro, RJ
+      {cfg.email && <> · <a href={`mailto:${cfg.email}`}>{cfg.email}</a></>}
     </p>
-    <p>Copyright © {year} {site.name}. Todos os direitos reservados.</p>
+    <p>Copyright © {year} {cfg.nome}. Todos os direitos reservados.</p>
   </div>
 </footer>
 

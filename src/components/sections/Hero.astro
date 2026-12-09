@@ -1,19 +1,21 @@
 ---
 import { Image } from 'astro:assets';
 import rock from '../../assets/img/meteorito.webp';
+import { getInicio } from '../../lib/conteudo';
+const { hero } = await getInicio();
 ---
 <section class="hero grid-lines" id="inicio" aria-labelledby="hero-title">
   <div class="wrap hgrid">
     <div class="ht">
-      <h1 id="hero-title">Meteoríticas</h1>
-      <p class="sub">Astronomia &amp; Meteoritos</p>
+      <h1 id="hero-title">{hero.titulo}</h1>
+      {hero.subtitulo && <p class="sub">{hero.subtitulo}</p>}
     </div>
     <figure class="bolide" aria-hidden="true">
       <div class="trail"></div><div class="trail core"></div><div class="glow"></div>
       <Image class="rock" src={rock} alt="" widths={[360, 560, 687]} sizes="(max-width: 760px) 55vw, 30vw" loading="eager" fetchpriority="high" />
     </figure>
     <div class="hc">
-      <p class="lede">Meteoritos são fragmentos de corpos extraterrestres que sobrevivem à passagem pela atmosfera e chegam ao solo. Aqui você encontra notícias, materiais e a equipe que estuda essas rochas no Museu Nacional e na UFRJ.</p>
+      <p class="lede">{hero.texto}</p>
       <div class="cta"><a class="btn" href="#teste">Achou uma pedra? Faça o teste</a><a class="btn ghost" href="#noticias">Ver notícias</a></div>
     </div>
   </div>

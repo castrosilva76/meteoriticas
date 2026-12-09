@@ -1,0 +1,36 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import { formatarData, hrefDe, ehExterno } from '../lib/conteudo';
+
+interface Props { n: CollectionEntry<'noticias'>; heading?: 'h2' | 'h3' }
+const { n, heading: H = 'h3' } = Astro.props;
+const href = hrefDe(n);
+const rel = ehExterno(href) ? 'noopener' : undefined;
+---
+<article class="card">
+  {n.data.imagem ? (
+    <a class="media" href={href} rel={rel} tabindex="-1" aria-hidden="true">
+      <Image src={n.data.imagem} alt={n.data.textoAlternativo} widths={[400, 640]} sizes="(max-width: 600px) 92vw, (max-width: 920px) 46vw, 380px" />
+    </a>
+  ) : (
+    <a class="media ph" href={href} rel={rel} tabindex="-1" aria-hidden="true">
+      <svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMax slice"><g fill="none" stroke="#ffc861"><ellipse cx="200" cy="250" rx="60" ry="22" opacity=".55"/><ellipse cx="200" cy="250" rx="115" ry="42" opacity=".35"/><ellipse cx="200" cy="250" rx="180" ry="66" opacity=".2"/><ellipse cx="200" cy="250" rx="260" ry="95" opacity=".1"/></g></svg>
+      <b>{n.data.selo || n.data.titulo.slice(0, 1)}</b>
+    </a>
+  )}
+  <div class="body">
+    <p class="meta">{n.data.categoria} · <time datetime={n.data.data}>{formatarData(n.data.data)}</time></p>
+    <H class="h3"><a href={href} rel={rel}>{n.data.titulo}</a></H>
+    <p>{n.data.resumo}</p>
+    <a class="more" href={href} rel={rel} aria-label={`Leia: ${n.data.titulo}`}>Leia →</a>
+  </div>
+</article>
+
+<style>
+.meta{font-size:14px;color:var(--gold);margin-bottom:8px}
+.h3{font-size:21px;line-height:1.2}
+.ph{display:grid;place-items:center;text-decoration:none;background:radial-gradient(120% 90% at 50% 115%,#2a367a,#0b1230 70%)}
+.ph svg{position:absolute;inset:0;width:100%;height:100%}
+.ph b{position:relative;font:600 56px/1 'Bodoni Moda',serif;color:var(--gold)}
+</style>

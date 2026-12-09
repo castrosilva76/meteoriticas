@@ -1,24 +1,30 @@
 ---
 import { Image } from 'astro:assets';
 import strip from '../../assets/img/meteoritos.jpg';
+import { getInicio } from '../../lib/conteudo';
+const { et, meteoritos } = await getInicio();
 ---
 <section class="band">
   <div class="wrap duo">
     <div class="et">
-      <h2>Tem um ET em seu quintal?</h2>
-      <p class="big">Aposto que quando você leu o título acima, pensou logo em homenzinhos verdes!</p>
-      <p>Certo?! Mas não estou me referindo a estes extraterrestres. Talvez eles até existam, mas refiro-me aos meteoritos…</p>
-      <a class="more" href="https://www.meteoritos.com.br/tem-um-et-em-seu-quintal/">Leia mais →</a>
+      <h2>{et.titulo}</h2>
+      {et.destaque && <p class="big">{et.destaque}</p>}
+      <p>{et.texto}</p>
+      {et.link && <a class="more" href={et.link}>Leia mais →</a>}
     </div>
     <div id="meteoritos">
-      <h2>Meteoritos</h2>
-      <p class="lede">Meteoritos são fragmentos de corpos extraterrestres que sobrevivem à passagem atmosférica como grandes meteoros (bólidos), atingindo o solo. Podem ser vistos cair ou encontrados no solo.</p>
-      <p>Existem três tipos básicos de meteoritos:</p>
-      <ul class="types"><li>Rochosos</li><li>Metálicos</li><li>Metalo-rochosos (mistos)</li></ul>
-      <a class="more" href="https://www.meteoritos.com.br/meteoritos/">Leia mais →</a>
+      <h2>{meteoritos.titulo}</h2>
+      <p class="lede">{meteoritos.texto}</p>
+      {meteoritos.tipos.length > 0 && (
+        <>
+          <p>Existem {meteoritos.tipos.length === 3 ? 'três' : meteoritos.tipos.length} tipos básicos de meteoritos:</p>
+          <ul class="types">{meteoritos.tipos.map((t) => <li>{t}</li>)}</ul>
+        </>
+      )}
+      {meteoritos.link && <a class="more" href={meteoritos.link}>Leia mais →</a>}
       <figure class="strip">
         <Image src={strip} alt="Três meteoritos sobre fundo preto: um metálico cortado e polido com padrão de linhas cruzadas, um metálico bruto e um com cristais esverdeados dentro do metal" widths={[600]} sizes="(max-width: 780px) 92vw, 560px" />
-        <figcaption>Exemplos de meteoritos</figcaption>
+        {meteoritos.legenda && <figcaption>{meteoritos.legenda}</figcaption>}
       </figure>
     </div>
   </div>
